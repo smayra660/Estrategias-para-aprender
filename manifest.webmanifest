@@ -1,0 +1,20 @@
+{
+  "name": "Aprende Jugando",
+  "short_name": "Aprende Jugando",
+  "description": "Actividades educativas para aprender jugando.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eafaff",
+  "theme_color": "#29b6e6",
+  "orientation": "any",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

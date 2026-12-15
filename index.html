@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#29b6e6">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aprende Jugando">
 <title>Aprende Jugando</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#eafaff;color:#24324b}
@@ -22,6 +27,8 @@ button:active{transform:translateY(3px)}.menu button{font-size:1.1rem;min-height
 .support{background:#fff;border-radius:22px;padding:18px;margin:18px 0;text-align:center;box-shadow:0 5px 18px #2342}
 .support p{max-width:620px;margin:8px auto 16px;line-height:1.5}
 .support a{display:inline-block;background:#20b8e8;color:#172033;text-decoration:none;border-radius:18px;padding:14px 22px;font-weight:800;box-shadow:0 4px 0 #0002}
+.install{display:none;margin:18px auto;text-align:center}
+.install button{background:#7650cb;color:white;font-size:1.05rem}
 /* Texto oscuro y legible en toda la aplicación */
 body, main, p, h1, h2, h3, label, footer, .welcome, .prompt, .score, .feedback, #content, #heading {color:#172033}
 button, button:visited, .menu button, .choices button, .action, .back {color:#172033 !important}
@@ -44,6 +51,9 @@ button:disabled {color:#172033 !important; opacity:.65}
 <button data-kind="premios"><span class="emoji">🏆</span>Premios</button></section>
 <section class="panel" id="panel" hidden><h2 id="heading">¡Vamos a aprender!</h2><div id="content"></div>
 <div class="feedback" id="feedback" aria-live="polite"></div><div style="text-align:center"><button class="back" id="back">⬅ Volver al menú</button></div></section></main>
+<section class="install" id="installApp" aria-label="Instalar aplicación">
+<button id="installButton" type="button">📲 Instalar en Android</button>
+</section>
 <section class="support" aria-labelledby="supportTitle">
 <h2 id="supportTitle">Apoya este proyecto</h2>
 <p>Si este aprendizaje te resulta útil, puedes contribuir con una donación voluntaria para mantener y mejorar el sitio.</p>
@@ -179,4 +189,23 @@ function patternGame(){
 }
 
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>open(b.dataset.kind));$('#back').onclick=()=>$('#panel').hidden=true;update();
+
+let installPrompt=null;
+const installApp=$('#installApp'),installButton=$('#installButton');
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ installPrompt=event;
+ installApp.style.display='block';
+});
+installButton.addEventListener('click',async()=>{
+ if(!installPrompt)return;
+ installPrompt.prompt();
+ await installPrompt.userChoice;
+ installPrompt=null;
+ installApp.style.display='none';
+});
+window.addEventListener('appinstalled',()=>{installApp.style.display='none'});
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+}
 </script></body></html>
