@@ -19,6 +19,9 @@ button:active{transform:translateY(3px)}.menu button{font-size:1.1rem;min-height
 .choices button{background:#e8f5ff;font-size:2.1rem;min-height:112px;padding:18px 12px}.choices{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}.big{font-size:5.2rem;line-height:1.35}.prompt{font-size:1.45rem;line-height:1.5}.action{background:#20b8e8;color:white;margin:6px}.back{background:#e9e9f5;color:#26334d}
 .feedback{text-align:center;font-size:1.2rem;font-weight:800;min-height:2em;color:#198b45}.score{text-align:center;font-weight:800;color:#7650cb}
 .big{font-size:4rem;text-align:center;margin:15px}footer{text-align:center;padding:25px;color:#26334d}
+.support{background:#fff;border-radius:22px;padding:18px;margin:18px 0;text-align:center;box-shadow:0 5px 18px #2342}
+.support p{max-width:620px;margin:8px auto 16px;line-height:1.5}
+.support a{display:inline-block;background:#20b8e8;color:#172033;text-decoration:none;border-radius:18px;padding:14px 22px;font-weight:800;box-shadow:0 4px 0 #0002}
 /* Texto oscuro y legible en toda la aplicación */
 body, main, p, h1, h2, h3, label, footer, .welcome, .prompt, .score, .feedback, #content, #heading {color:#172033}
 button, button:visited, .menu button, .choices button, .action, .back {color:#172033 !important}
@@ -41,6 +44,11 @@ button:disabled {color:#172033 !important; opacity:.65}
 <button data-kind="premios"><span class="emoji">🏆</span>Premios</button></section>
 <section class="panel" id="panel" hidden><h2 id="heading">¡Vamos a aprender!</h2><div id="content"></div>
 <div class="feedback" id="feedback" aria-live="polite"></div><div style="text-align:center"><button class="back" id="back">⬅ Volver al menú</button></div></section></main>
+<section class="support" aria-labelledby="supportTitle">
+<h2 id="supportTitle">Apoya este proyecto</h2>
+<p>Si este aprendizaje te resulta útil, puedes contribuir con una donación voluntaria para mantener y mejorar el sitio.</p>
+<a href="https://www.paypal.com/donate/?business=smayra446%40gmail.com&amp;no_recurring=0&amp;currency_code=USD" target="_blank" rel="noopener noreferrer">💛 Hacer una donación</a>
+</section>
 <footer>Aprender también puede ser divertido 💛</footer>
 <script>
 const $=s=>document.querySelector(s);let stars=Number(localStorage.getItem('aj-stars')||0),round=0,current='';
