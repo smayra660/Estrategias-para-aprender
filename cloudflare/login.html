@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29b6e6">
+  <title>Acceso - Aprende Jugando</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;padding:24px;font-family:system-ui,Arial,sans-serif;background:#eafaff;color:#172033}
+    main{max-width:480px;margin:6vh auto;background:white;border-radius:22px;padding:24px;box-shadow:0 5px 18px #2342}
+    h1{text-align:center;font-size:1.7rem}p{line-height:1.5}.tabs{display:flex;gap:8px;margin:20px 0}
+    button,input{font:inherit;border-radius:12px;padding:12px;border:1px solid #bbc6d0;width:100%}
+    button{background:#20b8e8;color:#172033;font-weight:700;cursor:pointer}.tabs button{background:#e8f5ff}
+    label{display:block;font-weight:650;margin:14px 0 6px}.hidden{display:none!important}
+    #message{min-height:2em;padding:8px 0}.note{font-size:.92rem;color:#49566b}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Aprende Jugando</h1>
+    <p>Inicia sesión con el correo autorizado o crea una cuenta y canjea el código que recibiste al comprar.</p>
+    <div class="tabs">
+      <button type="button" data-panel="login">Iniciar sesión</button>
+      <button type="button" data-panel="signup">Crear cuenta</button>
+      <button type="button" data-panel="redeem">Canjear código</button>
+    </div>
+    <form id="form">
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" minlength="8" autocomplete="current-password" required>
+      <div id="code-field" class="hidden">
+        <label for="code">Código de acceso</label>
+        <input id="code" name="code" autocomplete="one-time-code">
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <button id="submit" type="submit">Iniciar sesión</button>
+    </form>
+    <p class="note">El código es de un solo uso y queda vinculado al correo autorizado. No compartas tu contraseña.</p>
+  </main>
+  <script>
+    const form=document.querySelector('#form'), message=document.querySelector('#message'), codeField=document.querySelector('#code-field'), submit=document.querySelector('#submit');
+    let mode='login';
+    const labels={login:'Iniciar sesión',signup:'Crear cuenta',redeem:'Canjear código'};
+    document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>{
+      mode=button.dataset.panel; submit.textContent=labels[mode]; codeField.classList.toggle('hidden',mode!=='redeem');
+      message.textContent=''; document.querySelector('#password').autocomplete=mode==='signup'?'new-password':'current-password';
+      document.querySelector('#code').required=mode==='redeem';
+    }));
+    form.addEventListener('submit',async event=>{
+      event.preventDefault(); submit.disabled=true; message.textContent='Procesando…';
+      const payload={email:form.email.value,password:form.password.value};
+      if(mode==='redeem')payload.code=form.code.value;
+      try{
+        const response=await fetch('/api/'+mode,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||'No se pudo completar la solicitud.');
+        if(mode==='signup'){message.textContent=result.message;return}
+        location.replace('/');
+      }catch(error){message.textContent=error.message}
+      finally{submit.disabled=false}
+    });
+  </script>
+</body>
+</html>
