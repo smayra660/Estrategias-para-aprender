@@ -1,0 +1,14 @@
+{
+  "name": "estrategias-para-aprender",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2025-03-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "SUPABASE_URL": "https://poqytnpmkovkicxjkgps.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_h8Z9kq2IFQJcBK3uDtw1AA_ahadLIzb"
+  }
+}
