@@ -10,10 +10,10 @@ const env = {
   },
 };
 
-test("sends visitors without a licensed session to the login page", async () => {
+test("serves the login page at the root for visitors without a licensed session", async () => {
   const response = await worker.fetch(new Request("https://app.example/"), env);
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get("location"), "https://app.example/login.html");
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "asset:/login.html");
 });
 
 test("serves the login form without requiring a session", async () => {
