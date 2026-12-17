@@ -159,6 +159,7 @@ export default {
     const session = await licensedSession(request, env);
     if (!session) {
       if (request.method === "GET" || request.method === "HEAD") {
+        if (url.pathname === "/") return serveLogin(env, request);
         return Response.redirect(new URL("/login.html", request.url), 302);
       }
       return json({ error: "Inicia sesión con una cuenta autorizada." }, 401);
